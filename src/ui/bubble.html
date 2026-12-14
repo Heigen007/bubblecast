@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; media-src 'self' blob: mediastream:">
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="bubble-body">
+  <div class="bubble" id="bubble">
+    <video id="cam" autoplay muted playsinline></video>
+    <div class="bubble-tools">
+      <button type="button" data-size="s">S</button><button type="button" data-size="m">M</button><button type="button" data-size="l">L</button>
+      <button type="button" id="hide" data-i18n-title="hideBubble">✕</button>
+    </div>
+  </div>
+  <script src="i18n.js"></script>
+  <script src="bubble.js"></script>
+</body>
+</html>

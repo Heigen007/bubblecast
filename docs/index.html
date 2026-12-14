@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bubblecast — free screen recorder with a camera bubble</title>
+  <meta name="description" content="Record your screen, microphone and a round camera bubble right in the browser. Free, no limits, no sign-up, nothing leaves your computer.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand"><img src="icon.svg" alt="" width="28" height="28"><span>Bubblecast</span></div>
+      <button class="lang" id="lang" type="button" aria-label="Language">RU</button>
+    </header>
+
+    <section class="card" id="setup">
+      <h1 data-i18n="title">Record your screen with a camera bubble</h1>
+      <p class="lead" data-i18n="lead">Free, no time limit, no sign-up. The video is saved to your computer and never uploaded anywhere.</p>
+
+      <div class="grid">
+        <div class="preview-wrap">
+          <div class="bubble-preview" id="bubblePreview" data-pos="br" data-size="m">
+            <video id="camPreview" autoplay muted playsinline></video>
+            <span class="cam-off" id="camOffLabel" data-i18n="camOff">Camera off</span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <label class="row switch">
+            <input type="checkbox" id="camOn" checked>
+            <span data-i18n="camera">Camera bubble</span>
+          </label>
+          <select id="camSelect" aria-label="Camera"></select>
+
+          <label class="row switch">
+            <input type="checkbox" id="micOn" checked>
+            <span data-i18n="mic">Microphone</span>
+          </label>
+          <select id="micSelect" aria-label="Microphone"></select>
+          <div class="meter" aria-hidden="true"><span id="micLevel"></span></div>
+
+          <label class="row switch">
+            <input type="checkbox" id="sysOn" checked>
+            <span data-i18n="system">Computer sound</span>
+          </label>
+
+          <div class="row seg" role="group" aria-label="Bubble position">
+            <span class="seg-label" data-i18n="position">Bubble</span>
+            <button type="button" data-pos="bl" aria-label="Bottom left">↙</button>
+            <button type="button" data-pos="br" class="on" aria-label="Bottom right">↘</button>
+            <button type="button" data-pos="tl" aria-label="Top left">↖</button>
+            <button type="button" data-pos="tr" aria-label="Top right">↗</button>
+          </div>
+          <div class="row seg" role="group" aria-label="Bubble size">
+            <span class="seg-label" data-i18n="size">Size</span>
+            <button type="button" data-size="s">S</button>
+            <button type="button" data-size="m" class="on">M</button>
+            <button type="button" data-size="l">L</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="primary" id="startBtn" type="button" data-i18n="start">Start recording</button>
+      <p class="hint" data-i18n="hint">Next, the browser asks what to share: pick “Entire screen” to record everything you see. Tick “Share system audio” for computer sound.</p>
+      <p class="warn" id="warn" hidden></p>
+    </section>
+
+    <section class="card" id="recording" hidden>
+      <div class="rec-head"><span class="dot"></span><span id="timer">00:00</span></div>
+      <p data-i18n="recordingNow">Recording. Switch to any window — everything on the screen is recorded.</p>
+      <div class="rec-buttons">
+        <button type="button" id="pauseBtn" data-i18n="pause">Pause</button>
+        <button type="button" id="bubbleBtn" data-i18n="hideBubble">Hide bubble</button>
+        <button type="button" class="primary stop" id="stopBtn" data-i18n="stop">Stop and save</button>
+      </div>
+      <p class="hint" data-i18n="stopHint">You can also stop with the browser’s “Stop sharing” button.</p>
+    </section>
+
+    <section class="card" id="done" hidden>
+      <h2 data-i18n="ready">Your video is ready</h2>
+      <video id="result" controls playsinline></video>
+      <div class="rec-buttons">
+        <a class="primary" id="downloadLink" download data-i18n="download">Download video</a>
+        <button type="button" id="againBtn" data-i18n="again">Record again</button>
+      </div>
+      <p class="hint" id="fileInfo"></p>
+    </section>
+
+    <div class="countdown" id="countdown" hidden></div>
+
+    <footer class="foot">
+      <span data-i18n="foot">Open source, MIT.</span>
+      <a href="https://github.com/Heigen007/bubblecast">GitHub</a>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+  "name": "bubblecast",
+  "productName": "Bubblecast",
+  "version": "1.0.0",
+  "description": "Free open-source screen recorder with a camera bubble and sound. A simple Loom alternative that saves videos to your computer.",
+  "main": "src/main.js",
+  "author": "Grigoriy",
+  "license": "MIT",
+  "homepage": "https://github.com/Heigen007/bubblecast",
+  "repository": { "type": "git", "url": "https://github.com/Heigen007/bubblecast.git" },
+  "keywords": ["screen-recorder", "loom-alternative", "webcam", "screencast", "electron"],
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never",
+    "dist:win": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.github.heigen007.bubblecast",
+    "productName": "Bubblecast",
+    "artifactName": "Bubblecast-${version}-${os}-${arch}.${ext}",
+    "files": ["src/**/*", "build/icon.png", "package.json"],
+    "directories": { "output": "dist", "buildResources": "build" },
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }, { "target": "portable", "arch": ["x64"] }], "icon": "build/icon.png" },
+    "nsis": { "oneClick": true, "perMachine": false, "artifactName": "Bubblecast-Setup-${version}.${ext}" },
+    "portable": { "artifactName": "Bubblecast-Portable-${version}.${ext}" },
+    "mac": {
+      "target": [{ "target": "dmg", "arch": ["arm64", "x64"] }], "icon": "build/icon.png", "category": "public.app-category.video",
+      "extendInfo": {
+        "NSCameraUsageDescription": "Bubblecast shows your camera in the bubble.",
+        "NSMicrophoneUsageDescription": "Bubblecast records your voice.",
+        "NSScreenCaptureUsageDescription": "Bubblecast records your screen."
+      }
+    },
+    "linux": { "target": ["AppImage"], "icon": "build/icon.png", "category": "AudioVideo" }
+  }
+}

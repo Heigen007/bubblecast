@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; media-src 'self' blob: mediastream:; img-src 'self' data:">
+  <title>Bubblecast</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="panel">
+  <header class="top">
+    <div class="brand"><img src="icon.svg" alt="" width="26" height="26"><span>Bubblecast</span></div>
+    <button id="lang" type="button">RU</button>
+  </header>
+  <p class="muted" data-i18n="tagline"></p>
+
+  <section id="setup" class="stack">
+    <label class="field" id="screenRow" hidden><span data-i18n="screen"></span><select id="displaySelect"></select></label>
+
+    <label class="switch"><input type="checkbox" id="camOn"><span data-i18n="camera"></span></label>
+    <select id="camSelect" aria-label="Camera"></select>
+    <div class="row seg" role="group">
+      <span class="label" data-i18n="size"></span>
+      <button type="button" data-size="s">S</button><button type="button" data-size="m">M</button><button type="button" data-size="l">L</button>
+    </div>
+    <p class="hint" data-i18n="dragHint"></p>
+
+    <label class="switch"><input type="checkbox" id="micOn"><span data-i18n="mic"></span></label>
+    <select id="micSelect" aria-label="Microphone"></select>
+    <div class="meter"><span id="micLevel"></span></div>
+
+    <label class="switch"><input type="checkbox" id="sysOn"><span data-i18n="system"></span><small class="muted" id="sysNote" data-i18n="systemNote"></small></label>
+
+    <div class="field"><span data-i18n="folder"></span><div class="row"><code id="folder"></code><button type="button" id="folderBtn" data-i18n="change"></button></div></div>
+
+    <button class="primary" id="startBtn" type="button" data-i18n="start"></button>
+    <p class="warn" id="warn" hidden></p>
+
+    <div class="keys">
+      <div class="muted" data-i18n="hotkeys"></div>
+      <div><kbd id="hkRecord"></kbd> <span data-i18n="hkRecord"></span></div>
+      <div><kbd id="hkPause"></kbd> <span data-i18n="hkPause"></span></div>
+      <div><kbd id="hkBubble"></kbd> <span data-i18n="hkBubble"></span></div>
+    </div>
+  </section>
+
+  <section id="done" class="stack" hidden>
+    <h2 data-i18n="saved"></h2>
+    <code id="savedName"></code>
+    <p class="muted" id="savedInfo"></p>
+    <div class="row">
+      <button class="primary" type="button" id="playBtn" data-i18n="play"></button>
+      <button type="button" id="showBtn" data-i18n="showFolder"></button>
+    </div>
+    <button type="button" id="againBtn" data-i18n="start"></button>
+  </section>
+
+  <div class="countdown" id="countdown" hidden></div>
+  <script src="i18n.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+:root {
+  --bg: #0f1117; --card: #171a23; --line: #2a2f3d; --text: #eef0f5; --muted: #9aa1b2;
+  --accent: #ff5a36; --accent-text: #fff; --ok: #3ecf8e; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); }
+button, select { font: inherit; color: inherit; background: transparent; border: 1px solid var(--line); border-radius: 9px; padding: 7px 11px; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+button:disabled { opacity: .45; cursor: default; }
+.muted { color: var(--muted); }
+
+/* control panel */
+.panel { background: var(--bg); padding: 16px 18px 20px; user-select: none; }
+.top { display: flex; justify-content: space-between; align-items: center; }
+.brand { display: flex; gap: 9px; align-items: center; font-weight: 700; font-size: 17px; }
+.panel > p { margin: 6px 0 14px; }
+.stack { display: grid; gap: 9px; }
+.field { display: grid; gap: 5px; font-weight: 600; }
+.row { display: flex; gap: 8px; align-items: center; }
+.switch { display: flex; gap: 8px; align-items: center; font-weight: 600; margin-top: 6px; cursor: pointer; }
+.switch input { width: 17px; height: 17px; accent-color: var(--accent); }
+.switch small { font-weight: 400; }
+select { width: 100%; background: var(--card); }
+.seg .label { min-width: 110px; color: var(--muted); }
+.seg button { min-width: 36px; padding: 5px 9px; }
+.seg button.on { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+.hint { color: var(--muted); font-size: 12px; margin: 0; }
+.meter { height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.meter span { display: block; width: 0; height: 100%; background: var(--ok); transition: width .08s linear; }
+code { background: var(--card); border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+.primary { background: var(--accent); color: var(--accent-text); border: 0; font-weight: 600; font-size: 15px; padding: 12px 18px; border-radius: 11px; margin-top: 8px; }
+.primary:hover { filter: brightness(1.08); }
+.warn { color: #ffb020; margin: 0; }
+.keys { margin-top: 10px; display: grid; gap: 4px; font-size: 12px; }
+kbd { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font: 12px ui-monospace, Consolas, monospace; }
+h2 { margin: 6px 0 0; }
+.countdown { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(15,17,23,.92); font-size: 140px; font-weight: 800; }
+
+/* camera bubble */
+.bubble-body { background: transparent; overflow: hidden; }
+.bubble { position: fixed; inset: 4px; border-radius: 50%; overflow: hidden; background: #000; border: 4px solid #fff; cursor: grab; }
+.bubble:active { cursor: grabbing; }
+.bubble video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); pointer-events: none; }
+.bubble-tools { position: absolute; left: 0; right: 0; bottom: 12%; display: flex; justify-content: center; gap: 4px; opacity: 0; transition: opacity .15s; }
+.bubble:hover .bubble-tools { opacity: 1; }
+.bubble-tools button { background: rgba(0,0,0,.65); border: 0; color: #fff; padding: 3px 7px; font-size: 12px; border-radius: 7px; }
+.bubble-tools button.on { background: var(--accent); color: var(--accent-text); font-weight: 600; }
+
+/* recording toolbar */
+.toolbar-body { background: transparent; overflow: hidden; }
+.toolbar { position: fixed; inset: 6px; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 14px; border-radius: 26px;
+  background: rgba(23,26,35,.96); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.toolbar #timer { font-weight: 700; font-size: 16px; min-width: 56px; }
+.toolbar button { padding: 6px 10px; font-size: 13px; }
+.toolbar .stop { background: #e5484d; border-color: #e5484d; color: #fff; font-weight: 600; margin-left: auto; }
+.dot { width: 11px; height: 11px; border-radius: 50%; background: #e5484d; animation: blink 1s infinite; }
+.paused .dot { animation: none; background: var(--muted); }
+@keyframes blink { 50% { opacity: .25; } }
+.panel { overflow-x: hidden; }
+.stack, .stack > *, .field, .field > * { min-width: 0; }
+.row .primary { margin-top: 0; }
