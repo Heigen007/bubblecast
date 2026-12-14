@@ -73,7 +73,13 @@ function createPanel() {
   panel.setContentProtection(true);
   panel.loadFile(ui("panel.html"));
   panel.once("ready-to-show", () => panel.show());
-  panel.on("closed", () => { panel = null; app.quit(); });
+  panel.on("close", () => {
+    // Closing the panel ends the app. Destroy the bubble first so its camera is
+    // released, then exit even if a window hangs (the camera light stayed on).
+    for (const win of [bubble, toolbar]) if (win && !win.isDestroyed()) win.destroy();
+    setTimeout(() => app.exit(0), 300);
+  });
+  panel.on("closed", () => { panel = null; });
 }
 
 function bubbleBounds() {
@@ -97,7 +103,8 @@ function createBubble() {
   bubble = new BrowserWindow({
     ...bubbleBounds(),
     frame: false, transparent: true, resizable: false, movable: true, hasShadow: false,
-    alwaysOnTop: true, skipTaskbar: true, focusable: true, fullscreenable: false, show: false,
+    alwaysOnTop: true, skipTaskbar: true, focusable: false, fullscreenable: false, show: false,
+    backgroundColor: "#00000000",
     webPreferences,
   });
   bubble.setAlwaysOnTop(true, "screen-saver");
@@ -219,7 +226,9 @@ function wireIpc() {
     return settings.folder;
   });
   ipcMain.on("bubble:moveTo", (_e, x, y) => {
-    if (bubble && !bubble.isDestroyed() && Number.isFinite(x) && Number.isFinite(y)) bubble.setPosition(Math.round(x), Math.round(y));
+    if (!bubble || bubble.isDestroyed() || !Number.isFinite(x) || !Number.isFinite(y)) return;
+    const side = BUBBLE_SIZES[settings.size] || BUBBLE_SIZES.m;
+    bubble.setBounds({ x: Math.round(x), y: Math.round(y), width: side, height: side });
   });
   ipcMain.on("bubble:dropped", () => {
     if (!bubble || bubble.isDestroyed()) return;
@@ -258,7 +267,10 @@ function allowMedia() {
 if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
-  app.on("second-instance", () => { if (panel) { panel.restore(); panel.focus(); } });
+  app.on("second-instance", () => {
+    if (panel) { panel.restore(); panel.focus(); }
+    if (settings.camOn) setBubbleVisible(true);
+  });
   app.whenReady().then(() => {
     loadSettings();
     allowMedia();

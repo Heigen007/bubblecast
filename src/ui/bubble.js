@@ -31,11 +31,15 @@
   let drag = null;
   root.addEventListener("pointerdown", (e) => {
     if (e.target.closest("button")) return;
-    drag = { dx: e.screenX - window.screenX, dy: e.screenY - window.screenY };
+    drag = { dx: e.screenX - window.screenX, dy: e.screenY - window.screenY, last: 0 };
     root.setPointerCapture(e.pointerId);
   });
   root.addEventListener("pointermove", (e) => {
-    if (drag) api.moveBubble(e.screenX - drag.dx, e.screenY - drag.dy);
+    if (!drag) return;
+    const now = performance.now();
+    if (now - drag.last < 16) return; // one move per frame, no IPC flood
+    drag.last = now;
+    api.moveBubble(e.screenX - drag.dx, e.screenY - drag.dy);
   });
   const drop = () => { if (drag) { drag = null; api.bubbleDropped(); } };
   root.addEventListener("pointerup", drop);
@@ -43,6 +47,13 @@
 
   document.querySelectorAll("[data-size]").forEach((b) => { b.onclick = () => api.setBubbleSize(b.dataset.size); });
   document.getElementById("hide").onclick = () => api.toggleBubble();
+
+  // The camera is on only while the bubble is shown: hiding it turns the light off.
+  api.onState((state) => {
+    if (state.bubbleShown && !stream) { currentCam = null; openCamera(); }
+    if (!state.bubbleShown && stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; }
+  });
+  window.addEventListener("beforeunload", () => { if (stream) stream.getTracks().forEach((t) => t.stop()); });
 
   api.onSettings((next) => {
     const camChanged = next.camId !== settings.camId || next.camOn !== settings.camOn;
