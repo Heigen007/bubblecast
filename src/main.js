@@ -128,7 +128,10 @@ function setBubbleVisible(visible) {
     if (bubble.webContents.isLoading()) bubble.once("ready-to-show", () => bubble.showInactive());
     else bubble.showInactive();
   } else if (bubble && !bubble.isDestroyed()) {
-    bubble.hide();
+    // Destroy, not hide: on Windows a hidden transparent window comes back deaf to the mouse.
+    // A fresh window on show also releases the camera while the bubble is off.
+    bubble.destroy();
+    bubble = null;
   }
   broadcast("state", state);
 }
