@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Bubblecast notes</title>
+  <style>
+    :root { color-scheme: dark; --fs: 17px; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: var(--fs)/1.55 "Segoe UI", system-ui, sans-serif; background: #16181d; color: #eceef2; }
+    header { position: sticky; top: 0; display: flex; gap: 6px; align-items: center; padding: 8px 10px;
+      background: #1f2229; border-bottom: 1px solid #2e323b; font-size: 13px; }
+    header b { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #9aa1ad; font-weight: 600; }
+    header .tag { color: #7ee2a8; white-space: nowrap; }
+    button { font: inherit; padding: 3px 9px; border-radius: 6px; border: 1px solid #3a3f4a; background: #262a32; color: inherit; cursor: pointer; }
+    main { padding: 12px 16px 40px; white-space: pre-wrap; word-break: break-word; }
+    .h { display: block; font-weight: 700; color: #ffb38a; margin-top: .6em; }
+    .code { display: block; font-family: Consolas, monospace; font-size: .88em; background: #0e1014; border-radius: 6px; padding: 6px 9px; color: #b9e3ff; }
+    .err { color: #ff8a8a; }
+  </style>
+</head>
+<body>
+  <header><b id="name"></b><span class="tag" id="tag"></span><button id="smaller"></button><button id="bigger"></button><button id="reload"></button></header>
+  <main id="text"></main>
+  <script src="i18n.js"></script>
+  <script src="notes.js"></script>
+</body>
+</html>

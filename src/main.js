@@ -9,15 +9,17 @@ const path = require("node:path");
 const BUBBLE_SIZES = { s: 180, m: 240, l: 320 };
 const BUBBLE_MARGIN = 24;
 const TOOLBAR = { width: 380, height: 64 };
-const HOTKEYS = { record: "Alt+Shift+R", pause: "Alt+Shift+P", bubble: "Alt+Shift+B" };
+const HOTKEYS = { record: "Alt+Shift+R", pause: "Alt+Shift+P", bubble: "Alt+Shift+B", notes: "Alt+Shift+N" };
+const NOTES_TYPES = ["txt", "md", "markdown", "text", "log", "ps1", "sh", "sql"];
 const DEFAULTS = {
   camOn: true, micOn: true, sysOn: true, size: "m", camId: "", micId: "", displayId: "",
-  lang: "", bubbleX: null, bubbleY: null, folder: "",
+  lang: "", bubbleX: null, bubbleY: null, folder: "", notesFile: "", notesBounds: null,
 };
 
 let panel = null;
 let bubble = null;
 let toolbar = null;
+let notes = null;
 let settings = { ...DEFAULTS };
 let recording = null; // { file, stream, path, started }
 let state = { recording: false, paused: false, bubbleShown: true };
@@ -151,6 +153,53 @@ function createToolbar() {
   toolbar.on("closed", () => { toolbar = null; });
 }
 
+// Notes: a script or cheat sheet that only you see. Content protection keeps it out of the video.
+function readNotes() {
+  if (!settings.notesFile) return { name: "", text: "" };
+  try {
+    return { name: path.basename(settings.notesFile), text: fs.readFileSync(settings.notesFile, "utf8") };
+  } catch (err) {
+    return { name: path.basename(settings.notesFile), text: "", error: err.message };
+  }
+}
+
+function openNotes() {
+  if (notes && !notes.isDestroyed()) { notes.show(); notes.focus(); return; }
+  const area = chosenDisplay().workArea;
+  const b = settings.notesBounds || { width: 460, height: 640, x: area.x + 24, y: area.y + 24 };
+  notes = new BrowserWindow({
+    ...b, minWidth: 260, minHeight: 200, title: "Bubblecast notes", alwaysOnTop: true,
+    autoHideMenuBar: true, show: false, webPreferences,
+  });
+  notes.setAlwaysOnTop(true, "screen-saver");
+  notes.setContentProtection(true);
+  notes.loadFile(ui("notes.html"));
+  notes.once("ready-to-show", () => notes.show());
+  const remember = () => { if (notes && !notes.isDestroyed()) { settings.notesBounds = notes.getBounds(); saveSettings(); } };
+  notes.on("moved", remember);
+  notes.on("resized", remember);
+  notes.on("closed", () => { notes = null; });
+}
+
+function toggleNotes() {
+  if (notes && !notes.isDestroyed()) { notes.close(); return; }
+  if (settings.notesFile) openNotes();
+  else chooseNotes();
+}
+
+async function chooseNotes() {
+  const res = await dialog.showOpenDialog(panel, {
+    properties: ["openFile"], filters: [{ name: "Text", extensions: NOTES_TYPES }, { name: "All", extensions: ["*"] }],
+  });
+  if (res.canceled || !res.filePaths[0]) return readNotes();
+  settings.notesFile = res.filePaths[0];
+  saveSettings();
+  openNotes();
+  if (notes && !notes.isDestroyed()) notes.webContents.send("notes", readNotes());
+  broadcast("settings", settings);
+  return readNotes();
+}
+
 function fileName() {
   const d = new Date();
   const pad = (n) => String(n).padStart(2, "0");
@@ -161,6 +210,7 @@ function registerHotkeys() {
   globalShortcut.register(HOTKEYS.record, () => broadcast("hotkey", "record"));
   globalShortcut.register(HOTKEYS.pause, () => broadcast("hotkey", "pause"));
   globalShortcut.register(HOTKEYS.bubble, () => setBubbleVisible(!state.bubbleShown));
+  globalShortcut.register(HOTKEYS.notes, toggleNotes);
 }
 
 function wireIpc() {
@@ -221,6 +271,9 @@ function wireIpc() {
   });
   ipcMain.handle("file:open", (_e, file) => shell.openPath(file));
   ipcMain.handle("file:show", (_e, file) => shell.showItemInFolder(file));
+  ipcMain.handle("notes:read", () => readNotes());
+  ipcMain.handle("notes:choose", () => chooseNotes());
+  ipcMain.handle("notes:toggle", () => toggleNotes());
   ipcMain.handle("folder:choose", async () => {
     const res = await dialog.showOpenDialog(panel, { properties: ["openDirectory", "createDirectory"], defaultPath: settings.folder });
     if (res.canceled || !res.filePaths[0]) return settings.folder;

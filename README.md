@@ -52,6 +52,7 @@ The apps are not code-signed yet, so the system warns on first launch:
 | `Alt+Shift+R` | start / stop |
 | `Alt+Shift+P` | pause / resume |
 | `Alt+Shift+B` | show / hide the bubble |
+| `Alt+Shift+N` | Show / hide your notes |
 
 The hotkeys work from any app.
 
@@ -64,6 +65,10 @@ The hotkeys work from any app.
 - **MP4 (H.264 + AAC)** that plays everywhere, written to disk second by second, so an hour-long recording does not fill your memory.
 - **No limits, no account, no upload.** Nothing leaves your computer.
 - English and Russian interface.
+
+## Notes that stay out of the video
+
+Pick a text or Markdown file under **Notes for you** and Bubblecast shows it in a small always-on-top window. You read your script while recording, the viewers never see it: the window is excluded from screen capture (Windows 10 2004+ and macOS). `A+` / `A−` change the font, **Reload** re-reads the file after you edit it.
 
 ## Build it yourself
 

@@ -39,6 +39,7 @@
     $("hkRecord").textContent = hotkeys.record;
     $("hkPause").textContent = hotkeys.pause;
     $("hkBubble").textContent = hotkeys.bubble;
+    $("hkNotes").textContent = hotkeys.notes;
     $("sysNote").hidden = platform === "win32";
     $("folder").textContent = settings.folder;
     $("folder").title = settings.folder;
@@ -242,6 +243,10 @@
   $("displaySelect").onchange = (e) => save({ displayId: e.target.value });
   document.querySelectorAll("button[data-size]").forEach((b) => { b.onclick = () => api.setBubbleSize(b.dataset.size); });
   $("folderBtn").onclick = async () => { settings.folder = await api.chooseFolder(); applyText(); };
+  const showNotesName = async () => { const n = await api.readNotes(); $("notesFile").textContent = n.name || t("notesEmpty"); $("notesBtn").disabled = !n.name; };
+  $("notesPickBtn").onclick = async () => { await api.chooseNotes(); showNotesName(); };
+  $("notesBtn").onclick = () => api.toggleNotes();
+  showNotesName();
   $("startBtn").onclick = start;
   $("againBtn").onclick = () => { $("done").hidden = true; $("setup").hidden = false; };
   $("playBtn").onclick = () => lastFile && api.openFile(lastFile);
